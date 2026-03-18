@@ -1,0 +1,17 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+  <h1>Импорт каналов из Excel</h1>
+
+  <form method="post" enctype="multipart/form-data" style="margin-top: 20px;">
+    {% csrf_token %}
+    <fieldset class="module aligned">
+      {{ form.as_p }}
+    </fieldset>
+
+    <div class="submit-row">
+      <input type="submit" value="Загрузить" class="default">
+      <a href="{% url 'admin:canals_canal_changelist' %}" class="button">Назад</a>
+    </div>
+  </form>
+{% endblock %}
